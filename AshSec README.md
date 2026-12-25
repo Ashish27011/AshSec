@@ -95,7 +95,7 @@ AshSec/
 
 The terminal output shows target input, execution of the reconnaissance modules, and successful generation of both reports.
 
-![AshSec terminal execution output]![alt text](image-1.png)
+![AshSec terminal execution output](AshSec/image-1.png)
 
 ---
 
@@ -103,7 +103,7 @@ The terminal output shows target input, execution of the reconnaissance modules,
 
 AshSec generates an HTML dashboard to present the collected assessment information in a structured and readable format.
 
-![AshSec security dashboard]![alt text](dashboard.png)
+![AshSec security dashboard](AshSec/dashboard.png)
 
 ### Dashboard Sections
 
