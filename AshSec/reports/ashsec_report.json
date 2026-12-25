@@ -1,0 +1,111 @@
+{
+    "tool": "AshSec",
+    "version": "1.0",
+    "target": "portswigger.com",
+    "modules": {
+        "dns": {
+            "A": [
+                "108.131.242.76",
+                "52.30.237.247",
+                "54.195.26.244"
+            ],
+            "AAAA": [],
+            "MX": [
+                "10 alt4.aspmx.l.google.com.",
+                "5 alt2.aspmx.l.google.com.",
+                "10 alt3.aspmx.l.google.com.",
+                "1 aspmx.l.google.com.",
+                "5 alt1.aspmx.l.google.com."
+            ],
+            "NS": [
+                "ns-1928.awsdns-49.co.uk.",
+                "ns-357.awsdns-44.com.",
+                "ns-1102.awsdns-09.org.",
+                "ns-737.awsdns-28.net."
+            ],
+            "TXT": [
+                "\"google-site-verification=nWtUgI28qoDi_LXd_4V_YtRt2IENkPbvip12C18qhf4\""
+            ],
+            "CNAME": []
+        },
+        "port_scanner": {
+            "scan_details": {
+                "80": "80 OPEN HTTP",
+                "443": "443 OPEN HTTPS"
+            },
+            "summary": {
+                "Scan Duration": "34.724s",
+                "Total Scanned": "36",
+                "OPEN Ports": "2"
+            }
+        },
+        "network_info": {
+            "ipv4": {
+                "IPv4 Address": "54.195.26.244",
+                "Version": 4,
+                "Private": false,
+                "Lookpback": false,
+                "Global": true
+            },
+            "ipv6": [],
+            "reverse_dns": "ec2-54-195-26-244.eu-west-1.compute.amazonaws.com"
+        },
+        "asset_discovery": {
+            "found_paths": {
+                "www": "www.portswigger.com  54.195.26.244  301",
+                "auth": "auth.portswigger.com  52.84.45.20  301",
+                "staging": "staging.portswigger.com  3.175.86.73  301"
+            },
+            "summary": {
+                "total_path_found": 3,
+                "total_path_checked": 34,
+                "response_time": 11.205410480499268
+            }
+        },
+        "http_intelligence": {
+            "http_details": {
+                "Target": "https://portswigger.net/",
+                "Status Code": 200,
+                "Content Type": "text/html",
+                "Response Time": "3.4638755321502686s",
+                "Server": "'; DELETE carlos FROM users --",
+                "Content-Type": "text/html",
+                "Cache-Control": "no-store"
+            },
+            "cookie_details": {
+                "1": [
+                    "ph_phc_wWfgSaa3bSjrR9jrhn9eUjGxbsMftwzRCsENSman2AWL_bootstrap=2e73e7d9e4fac71f46ffb0fb24b2a910",
+                    "Path=/",
+                    "Max-Age=31536000",
+                    "Secure",
+                    "SameSite=Lax"
+                ]
+            },
+            "security_headers": {
+                "Content-Security-Policy": "Content-Security-Policy : [+] Present",
+                "X-XSS-Protection": "X-XSS-Protection : [-] Missing",
+                "X-Frame-Options": "X-Frame-Options : [+] Present",
+                "X-Content-Type": "X-Content-Type : [-] Missing",
+                "Referrer-Policy": "Referrer-Policy : [-] Missing"
+            }
+        },
+        "web_recon": {
+            "results": {
+                "/robots.txt": "https://portswigger.com/robots.txt : 200",
+                "/sitemap.xml": "https://portswigger.com/sitemap.xml : 200",
+                "/favicon.ico": "https://portswigger.com/favicon.ico : 200",
+                "/about": "https://portswigger.com/about : 200",
+                "/contact": "https://portswigger.com/contact : 200",
+                "/help": "https://portswigger.com/help : 200",
+                "/support": "https://portswigger.com/support : 200",
+                "/privacy": "https://portswigger.com/privacy : 200",
+                "/blog": "https://portswigger.com/blog : 200"
+            },
+            "summary": {
+                "descovered_path": 9,
+                "total_checked_path": 36,
+                "response_time": "104.06889605522156s"
+            }
+        }
+    }
+}

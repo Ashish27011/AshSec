@@ -1,0 +1,1888 @@
+
+
+    <!DOCTYPE html>
+
+    <html lang="en">
+
+    <head>
+
+        <meta charset="UTF-8">
+
+        <meta name="viewport"
+              content="width=device-width, initial-scale=1.0">
+
+        <title>AshSec Security Dashboard</title>
+
+        <style>
+
+            * {
+
+                box-sizing: border-box;
+                margin: 0;
+                padding: 0;
+
+            }
+
+            body {
+
+                font-family: Arial, sans-serif;
+                background: #f1f5f9;
+                color: #1e293b;
+                min-height: 100vh;
+
+            }
+
+            /* HEADER */
+
+            .header {
+
+                background: #172554;
+                color: white;
+                padding: 22px 35px;
+
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+
+                flex-wrap: wrap;
+                gap: 15px;
+
+            }
+
+            .brand {
+
+                display: flex;
+                align-items: center;
+                gap: 12px;
+
+            }
+
+            .brand-icon {
+
+                font-size: 30px;
+
+            }
+
+            .brand h1 {
+
+                font-size: 25px;
+
+            }
+
+            .brand p {
+
+                color: #cbd5e1;
+                font-size: 13px;
+                margin-top: 4px;
+
+            }
+
+            .report-status {
+
+                background: #164e63;
+                color: #a5f3fc;
+
+                padding: 8px 14px;
+                border-radius: 20px;
+                font-size: 12px;
+
+            }
+
+            /* NAVIGATION */
+
+            .navbar {
+
+                background: white;
+                padding: 12px 25px;
+
+                display: flex;
+                align-items: center;
+                gap: 8px;
+
+                overflow-x: auto;
+
+                border-bottom: 1px solid #e2e8f0;
+
+                position: sticky;
+                top: 0;
+                z-index: 100;
+
+            }
+
+            .nav-button {
+
+                border: none;
+                background: transparent;
+
+                color: #64748b;
+
+                padding: 12px 15px;
+                border-radius: 7px;
+
+                cursor: pointer;
+                white-space: nowrap;
+
+                font-size: 13px;
+                font-weight: 600;
+
+                transition: 0.25s ease;
+
+            }
+
+            .nav-button:hover {
+
+                background: #eff6ff;
+                color: #1d4ed8;
+
+                transform: translateY(-2px);
+
+            }
+
+            .nav-button.active {
+
+                background: #1d4ed8;
+                color: white;
+
+                box-shadow: 0 4px 10px
+                rgba(29,78,216,0.2);
+
+            }
+
+            .nav-icon {
+
+                margin-right: 5px;
+
+            }
+
+            /* MAIN LAYOUT */
+
+            .container {
+
+                max-width: 1250px;
+                margin: 30px auto;
+                padding: 0 25px;
+
+            }
+
+            .page-view {
+
+                display: none;
+                animation: fadeIn 0.3s ease;
+
+            }
+
+            .page-view.active {
+
+                display: block;
+
+            }
+
+            @keyframes fadeIn {
+
+                from {
+
+                    opacity: 0;
+                    transform: translateY(8px);
+
+                }
+
+                to {
+
+                    opacity: 1;
+                    transform: translateY(0);
+
+                }
+
+            }
+
+            /* OVERVIEW */
+
+            .welcome {
+
+                margin-bottom: 25px;
+
+            }
+
+            .welcome h2 {
+
+                font-size: 26px;
+                color: #172554;
+                margin-bottom: 8px;
+
+            }
+
+            .welcome p {
+
+                color: #64748b;
+
+            }
+
+            .info-panel {
+
+                background: white;
+                border: 1px solid #e2e8f0;
+
+                padding: 22px;
+                border-radius: 12px;
+
+                margin-bottom: 25px;
+
+                box-shadow: 0 3px 12px
+                rgba(15,23,42,0.04);
+
+            }
+
+            .info-panel h3 {
+
+                margin-bottom: 12px;
+                color: #172554;
+
+            }
+
+            .info-panel p {
+
+                margin: 6px 0;
+                color: #475569;
+                overflow-wrap: anywhere;
+
+            }
+
+            .overview-stat {
+
+                background: linear-gradient(
+                    135deg,
+                    #172554,
+                    #1d4ed8
+                );
+
+                color: white;
+                padding: 25px;
+                border-radius: 12px;
+                margin-bottom: 25px;
+
+            }
+
+            .overview-stat h3 {
+
+                font-size: 35px;
+                margin-bottom: 5px;
+
+            }
+
+            .overview-stat p {
+
+                color: #dbeafe;
+
+            }
+
+            /* MODULE CARDS */
+
+            .section-title {
+
+                font-size: 21px;
+                margin-bottom: 18px;
+                color: #172554;
+
+            }
+
+            .module-grid {
+
+                display: grid;
+
+                grid-template-columns: repeat(
+                    auto-fit,
+                    minmax(230px, 1fr)
+                );
+
+                gap: 18px;
+
+            }
+
+            .module-card {
+
+                background: white;
+                padding: 24px;
+
+                border: 1px solid #e2e8f0;
+                border-radius: 12px;
+
+                cursor: pointer;
+
+                transition: 0.25s ease;
+
+                position: relative;
+                overflow: hidden;
+
+            }
+
+            .module-card:hover {
+
+                transform: translateY(-6px);
+
+                box-shadow: 0 12px 25px
+                rgba(15,23,42,0.10);
+
+                border-color: #93c5fd;
+
+            }
+
+            .module-card::before {
+
+                content: "";
+
+                position: absolute;
+                left: 0;
+                top: 0;
+
+                width: 4px;
+                height: 100%;
+
+                background: #2563eb;
+                opacity: 0;
+
+                transition: 0.25s ease;
+
+            }
+
+            .module-card:hover::before {
+
+                opacity: 1;
+
+            }
+
+            .card-icon {
+
+                font-size: 35px;
+                margin-bottom: 15px;
+
+            }
+
+            .module-card h3 {
+
+                color: #172554;
+                font-size: 17px;
+                margin-bottom: 8px;
+
+            }
+
+            .module-card p {
+
+                color: #64748b;
+                font-size: 13px;
+                margin-bottom: 18px;
+
+            }
+
+            .card-link {
+
+                color: #2563eb;
+                font-size: 13px;
+                font-weight: bold;
+
+            }
+
+            /* MODULE PAGES */
+
+            .page-heading {
+
+                display: flex;
+                align-items: center;
+                gap: 15px;
+
+                background: white;
+                padding: 23px;
+
+                border-radius: 12px;
+                margin-bottom: 20px;
+
+                border: 1px solid #e2e8f0;
+
+            }
+
+            .heading-icon {
+
+                font-size: 35px;
+                background: #eff6ff;
+
+                padding: 12px;
+                border-radius: 10px;
+
+            }
+
+            .page-heading h2 {
+
+                color: #172554;
+                margin-bottom: 5px;
+
+            }
+
+            .page-heading p {
+
+                color: #64748b;
+                font-size: 13px;
+
+            }
+
+            .module-content {
+
+                background: white;
+                padding: 25px;
+
+                border-radius: 12px;
+                border: 1px solid #e2e8f0;
+
+                box-shadow: 0 3px 12px
+                rgba(15,23,42,0.04);
+
+            }
+
+            .data-container {
+
+                border-left: 2px solid #dbeafe;
+                padding-left: 15px;
+
+            }
+
+            .data-item {
+
+                background: #f8fafc;
+                padding: 15px;
+
+                margin: 12px 0;
+                border-radius: 8px;
+
+                transition: 0.2s ease;
+                overflow-wrap: anywhere;
+
+            }
+
+            .data-item:hover {
+
+                background: #eff6ff;
+                transform: translateX(3px);
+
+            }
+
+            .data-item h4 {
+
+                color: #334155;
+                margin-bottom: 10px;
+                text-transform: capitalize;
+
+            }
+
+            .data-list {
+
+                padding-left: 22px;
+
+            }
+
+            .data-list li {
+
+                margin: 8px 0;
+                color: #475569;
+                overflow-wrap: anywhere;
+
+            }
+
+            .value {
+
+                color: #334155;
+                overflow-wrap: anywhere;
+
+            }
+
+            .value-null,
+            .empty {
+
+                color: #94a3b8;
+                font-style: italic;
+
+            }
+
+            /* TABLES */
+
+            .table-container {
+
+                width: 100%;
+                overflow-x: auto;
+                margin-top: 15px;
+
+            }
+
+            .asset-table {
+
+                width: 100%;
+                border-collapse: collapse;
+
+                background: white;
+                min-width: 650px;
+
+            }
+
+            .asset-table th {
+
+                background: #172554;
+                color: white;
+
+                padding: 15px;
+                text-align: left;
+                font-size: 13px;
+
+            }
+
+            .asset-table td {
+
+                padding: 15px;
+
+                border-bottom: 1px solid #e2e8f0;
+
+                color: #334155;
+                font-size: 14px;
+
+            }
+
+            .asset-table tbody tr {
+
+                transition: 0.2s ease;
+
+            }
+
+            .asset-table tbody tr:hover {
+
+                background: #eff6ff;
+
+            }
+
+            .hostname-cell {
+
+                min-width: 200px;
+
+            }
+
+            .ip-cell {
+
+                min-width: 150px;
+                font-family: monospace;
+
+            }
+
+            .status-code {
+
+                display: inline-block;
+
+                background: #e2e8f0;
+                color: #334155;
+
+                padding: 5px 12px;
+                border-radius: 20px;
+
+                font-weight: bold;
+                font-size: 12px;
+
+            }
+
+            /* PORT SCANNER */
+
+            .port-summary {
+
+                display: grid;
+
+                grid-template-columns: repeat(
+                    auto-fit,
+                    minmax(150px, 1fr)
+                );
+
+                gap: 15px;
+                margin-bottom: 25px;
+
+            }
+
+            .port-stat {
+
+                background: #eff6ff;
+
+                border: 1px solid #dbeafe;
+                padding: 20px;
+
+                border-radius: 10px;
+                transition: 0.2s ease;
+
+            }
+
+            .port-stat:hover {
+
+                transform: translateY(-4px);
+
+                box-shadow: 0 6px 15px
+                rgba(15,23,42,0.08);
+
+            }
+
+            .port-stat h3 {
+
+                color: #1d4ed8;
+                font-size: 24px;
+                margin-bottom: 8px;
+                overflow-wrap: anywhere;
+
+            }
+
+            .port-stat p {
+
+                color: #64748b;
+                font-size: 13px;
+
+            }
+
+            .table-heading {
+
+                color: #172554;
+                margin-bottom: 12px;
+
+            }
+
+            .port-number {
+
+                font-family: monospace;
+                font-weight: bold;
+
+            }
+
+            .port-status {
+
+                display: inline-block;
+
+                background: #e2e8f0;
+                color: #334155;
+
+                padding: 5px 12px;
+                border-radius: 20px;
+
+                font-size: 12px;
+                font-weight: bold;
+
+            }
+
+            /* FOOTER */
+
+            footer {
+
+                text-align: center;
+                padding: 25px;
+
+                color: #64748b;
+                font-size: 13px;
+
+            }
+
+            /* RESPONSIVE */
+
+            @media(max-width: 600px) {
+
+                .header {
+
+                    padding: 20px;
+
+                }
+
+                .container {
+
+                    padding: 0 12px;
+
+                }
+
+                .module-content {
+
+                    padding: 15px;
+
+                }
+
+                .navbar {
+
+                    padding: 10px;
+
+                }
+
+            }
+
+        </style>
+
+    </head>
+
+
+    <body>
+
+        <!-- HEADER -->
+
+        <header class="header">
+
+            <div class="brand">
+
+                <div class="brand-icon">
+                    🛡️
+                </div>
+
+                <div>
+
+                    <h1>AshSec v1.0</h1>
+
+                    <p>
+                        Security Assessment Dashboard
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="report-status">
+                ● Report Generated
+            </div>
+
+        </header>
+
+
+        <!-- NAVIGATION -->
+
+        <nav class="navbar">
+
+            <button
+                class="nav-button active"
+                onclick="showView('overview', this)">
+
+                <span class="nav-icon">📊</span>
+                Overview
+
+            </button>
+
+            
+
+        <button
+            class="nav-button"
+            data-target="module-view-0"
+            onclick="showView('module-view-0', this)">
+
+            <span class="nav-icon">🌐</span>
+
+            <span>DNS Intelligence</span>
+
+        </button>
+
+        
+
+        <button
+            class="nav-button"
+            data-target="module-view-1"
+            onclick="showView('module-view-1', this)">
+
+            <span class="nav-icon">🔍</span>
+
+            <span>Port Scanner</span>
+
+        </button>
+
+        
+
+        <button
+            class="nav-button"
+            data-target="module-view-2"
+            onclick="showView('module-view-2', this)">
+
+            <span class="nav-icon">🔗</span>
+
+            <span>Network Intelligence</span>
+
+        </button>
+
+        
+
+        <button
+            class="nav-button"
+            data-target="module-view-3"
+            onclick="showView('module-view-3', this)">
+
+            <span class="nav-icon">📡</span>
+
+            <span>Asset Discovery</span>
+
+        </button>
+
+        
+
+        <button
+            class="nav-button"
+            data-target="module-view-4"
+            onclick="showView('module-view-4', this)">
+
+            <span class="nav-icon">🛡️</span>
+
+            <span>HTTP Intelligence</span>
+
+        </button>
+
+        
+
+        <button
+            class="nav-button"
+            data-target="module-view-5"
+            onclick="showView('module-view-5', this)">
+
+            <span class="nav-icon">🧭</span>
+
+            <span>Web Reconnaissance</span>
+
+        </button>
+
+        
+
+        </nav>
+
+
+        <!-- MAIN CONTENT -->
+
+        <main class="container">
+
+
+            <!-- OVERVIEW PAGE -->
+
+            <section class="page-view active" id="overview">
+
+                <div class="welcome">
+
+                    <h2>Assessment Overview</h2>
+
+                    <p>
+                        Welcome to your AshSec reconnaissance dashboard.
+                    </p>
+
+                </div>
+
+
+                <div class="info-panel">
+
+                    <h3>Assessment Information</h3>
+
+                    <p>
+                        <strong>Target:</strong> portswigger.com
+                    </p>
+
+                    <p>
+                        <strong>Version:</strong> 1.0
+                    </p>
+
+                    <p>
+                        <strong>Generated:</strong> 2026-12-25 11:10:53
+                    </p>
+
+                </div>
+
+
+                <div class="overview-stat">
+
+                    <h3>6</h3>
+
+                    <p>Modules Collected</p>
+
+                </div>
+
+
+                <h2 class="section-title">
+                    Reconnaissance Modules
+                </h2>
+
+
+                <div class="module-grid">
+
+                    
+
+        <div class="module-card"
+             onclick="showView('module-view-0', null)">
+
+            <div class="card-icon">
+                🌐
+            </div>
+
+            <h3>DNS Intelligence</h3>
+
+            <p>View collected results</p>
+
+            <span class="card-link">
+                Explore module →
+            </span>
+
+        </div>
+
+        
+
+        <div class="module-card"
+             onclick="showView('module-view-1', null)">
+
+            <div class="card-icon">
+                🔍
+            </div>
+
+            <h3>Port Scanner</h3>
+
+            <p>View collected results</p>
+
+            <span class="card-link">
+                Explore module →
+            </span>
+
+        </div>
+
+        
+
+        <div class="module-card"
+             onclick="showView('module-view-2', null)">
+
+            <div class="card-icon">
+                🔗
+            </div>
+
+            <h3>Network Intelligence</h3>
+
+            <p>View collected results</p>
+
+            <span class="card-link">
+                Explore module →
+            </span>
+
+        </div>
+
+        
+
+        <div class="module-card"
+             onclick="showView('module-view-3', null)">
+
+            <div class="card-icon">
+                📡
+            </div>
+
+            <h3>Asset Discovery</h3>
+
+            <p>View collected results</p>
+
+            <span class="card-link">
+                Explore module →
+            </span>
+
+        </div>
+
+        
+
+        <div class="module-card"
+             onclick="showView('module-view-4', null)">
+
+            <div class="card-icon">
+                🛡️
+            </div>
+
+            <h3>HTTP Intelligence</h3>
+
+            <p>View collected results</p>
+
+            <span class="card-link">
+                Explore module →
+            </span>
+
+        </div>
+
+        
+
+        <div class="module-card"
+             onclick="showView('module-view-5', null)">
+
+            <div class="card-icon">
+                🧭
+            </div>
+
+            <h3>Web Reconnaissance</h3>
+
+            <p>View collected results</p>
+
+            <span class="card-link">
+                Explore module →
+            </span>
+
+        </div>
+
+        
+
+                </div>
+
+            </section>
+
+
+            <!-- INDIVIDUAL MODULE PAGES -->
+
+            
+
+        <section class="page-view" id="module-view-0">
+
+            <div class="page-heading">
+
+                <div class="heading-icon">
+                    🌐
+                </div>
+
+                <div>
+
+                    <h2>DNS Intelligence</h2>
+
+                    <p>
+                        Collected assessment information
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="module-content">
+
+                <div class='data-container'>
+            <div class="data-item">
+
+                <h4>A</h4>
+
+                <ul class='data-list'>
+            <li>
+                <span class='value'>108.131.242.76</span>
+            </li>
+            
+            <li>
+                <span class='value'>52.30.237.247</span>
+            </li>
+            
+            <li>
+                <span class='value'>54.195.26.244</span>
+            </li>
+            </ul>
+
+            </div>
+            
+            <div class="data-item">
+
+                <h4>Aaaa</h4>
+
+                <p class='empty'>No records found.</p>
+
+            </div>
+            
+            <div class="data-item">
+
+                <h4>Mx</h4>
+
+                <ul class='data-list'>
+            <li>
+                <span class='value'>10 alt4.aspmx.l.google.com.</span>
+            </li>
+            
+            <li>
+                <span class='value'>5 alt2.aspmx.l.google.com.</span>
+            </li>
+            
+            <li>
+                <span class='value'>10 alt3.aspmx.l.google.com.</span>
+            </li>
+            
+            <li>
+                <span class='value'>1 aspmx.l.google.com.</span>
+            </li>
+            
+            <li>
+                <span class='value'>5 alt1.aspmx.l.google.com.</span>
+            </li>
+            </ul>
+
+            </div>
+            
+            <div class="data-item">
+
+                <h4>Ns</h4>
+
+                <ul class='data-list'>
+            <li>
+                <span class='value'>ns-1928.awsdns-49.co.uk.</span>
+            </li>
+            
+            <li>
+                <span class='value'>ns-357.awsdns-44.com.</span>
+            </li>
+            
+            <li>
+                <span class='value'>ns-1102.awsdns-09.org.</span>
+            </li>
+            
+            <li>
+                <span class='value'>ns-737.awsdns-28.net.</span>
+            </li>
+            </ul>
+
+            </div>
+            
+            <div class="data-item">
+
+                <h4>Txt</h4>
+
+                <ul class='data-list'>
+            <li>
+                <span class='value'>&quot;google-site-verification=nWtUgI28qoDi_LXd_4V_YtRt2IENkPbvip12C18qhf4&quot;</span>
+            </li>
+            </ul>
+
+            </div>
+            
+            <div class="data-item">
+
+                <h4>Cname</h4>
+
+                <p class='empty'>No records found.</p>
+
+            </div>
+            </div>
+
+            </div>
+
+        </section>
+
+        
+
+        <section class="page-view" id="module-view-1">
+
+            <div class="page-heading">
+
+                <div class="heading-icon">
+                    🔍
+                </div>
+
+                <div>
+
+                    <h2>Port Scanner</h2>
+
+                    <p>
+                        Collected assessment information
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="module-content">
+
+                
+
+    <div class="port-summary">
+
+        <div class="port-stat">
+
+            <h3>2</h3>
+            <p>Open Ports</p>
+
+        </div>
+
+        <div class="port-stat">
+
+            <h3>36</h3>
+            <p>Total Scanned</p>
+
+        </div>
+
+        <div class="port-stat">
+
+            <h3>34.724s</h3>
+            <p>Scan Duration</p>
+
+        </div>
+
+    </div>
+
+    <h3 class="table-heading">
+        Open Port Details
+    </h3>
+
+    <div class="table-container">
+
+        <table class="asset-table">
+
+            <thead>
+
+                <tr>
+                    <th>Port Number</th>
+                    <th>Status</th>
+                    <th>Service</th>
+                </tr>
+
+            </thead>
+
+            <tbody>
+                
+        <tr>
+
+            <td class="port-number">
+                80
+            </td>
+
+            <td>
+                <span class="port-status">
+                    OPEN
+                </span>
+            </td>
+
+            <td>
+                HTTP
+            </td>
+
+        </tr>
+        
+        <tr>
+
+            <td class="port-number">
+                443
+            </td>
+
+            <td>
+                <span class="port-status">
+                    OPEN
+                </span>
+            </td>
+
+            <td>
+                HTTPS
+            </td>
+
+        </tr>
+        
+            </tbody>
+
+        </table>
+
+    </div>
+
+    
+
+            </div>
+
+        </section>
+
+        
+
+        <section class="page-view" id="module-view-2">
+
+            <div class="page-heading">
+
+                <div class="heading-icon">
+                    🔗
+                </div>
+
+                <div>
+
+                    <h2>Network Intelligence</h2>
+
+                    <p>
+                        Collected assessment information
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="module-content">
+
+                <div class='data-container'>
+            <div class="data-item">
+
+                <h4>Ipv4</h4>
+
+                <div class='data-container'>
+            <div class="data-item">
+
+                <h4>Ipv4 Address</h4>
+
+                <span class='value'>54.195.26.244</span>
+
+            </div>
+            
+            <div class="data-item">
+
+                <h4>Version</h4>
+
+                <span class='value'>4</span>
+
+            </div>
+            
+            <div class="data-item">
+
+                <h4>Private</h4>
+
+                <span class='value'>False</span>
+
+            </div>
+            
+            <div class="data-item">
+
+                <h4>Lookpback</h4>
+
+                <span class='value'>False</span>
+
+            </div>
+            
+            <div class="data-item">
+
+                <h4>Global</h4>
+
+                <span class='value'>True</span>
+
+            </div>
+            </div>
+
+            </div>
+            
+            <div class="data-item">
+
+                <h4>Ipv6</h4>
+
+                <p class='empty'>No records found.</p>
+
+            </div>
+            
+            <div class="data-item">
+
+                <h4>Reverse Dns</h4>
+
+                <span class='value'>ec2-54-195-26-244.eu-west-1.compute.amazonaws.com</span>
+
+            </div>
+            </div>
+
+            </div>
+
+        </section>
+
+        
+
+        <section class="page-view" id="module-view-3">
+
+            <div class="page-heading">
+
+                <div class="heading-icon">
+                    📡
+                </div>
+
+                <div>
+
+                    <h2>Asset Discovery</h2>
+
+                    <p>
+                        Collected assessment information
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="module-content">
+
+                
+    <div class="table-container">
+
+        <table class="asset-table">
+
+            <thead>
+
+                <tr>
+                    <th>Asset Name</th>
+                    <th>Hostname / URL</th>
+                    <th>IP Address</th>
+                    <th>HTTP Status</th>
+                </tr>
+
+            </thead>
+
+            <tbody>
+                
+        <tr>
+
+            <td>www</td>
+
+            <td class="hostname-cell">
+                www.portswigger.com
+            </td>
+
+            <td class="ip-cell">
+                54.195.26.244
+            </td>
+
+            <td>
+                <span class="status-code">
+                    301
+                </span>
+            </td>
+
+        </tr>
+        
+        <tr>
+
+            <td>auth</td>
+
+            <td class="hostname-cell">
+                auth.portswigger.com
+            </td>
+
+            <td class="ip-cell">
+                52.84.45.20
+            </td>
+
+            <td>
+                <span class="status-code">
+                    301
+                </span>
+            </td>
+
+        </tr>
+        
+        <tr>
+
+            <td>staging</td>
+
+            <td class="hostname-cell">
+                staging.portswigger.com
+            </td>
+
+            <td class="ip-cell">
+                3.175.86.73
+            </td>
+
+            <td>
+                <span class="status-code">
+                    301
+                </span>
+            </td>
+
+        </tr>
+        
+            </tbody>
+
+        </table>
+
+    </div>
+    
+
+            </div>
+
+        </section>
+
+        
+
+        <section class="page-view" id="module-view-4">
+
+            <div class="page-heading">
+
+                <div class="heading-icon">
+                    🛡️
+                </div>
+
+                <div>
+
+                    <h2>HTTP Intelligence</h2>
+
+                    <p>
+                        Collected assessment information
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="module-content">
+
+                <div class='data-container'>
+            <div class="data-item">
+
+                <h4>Http Details</h4>
+
+                <div class='data-container'>
+            <div class="data-item">
+
+                <h4>Target</h4>
+
+                <span class='value'>https://portswigger.net/</span>
+
+            </div>
+            
+            <div class="data-item">
+
+                <h4>Status Code</h4>
+
+                <span class='value'>200</span>
+
+            </div>
+            
+            <div class="data-item">
+
+                <h4>Content Type</h4>
+
+                <span class='value'>text/html</span>
+
+            </div>
+            
+            <div class="data-item">
+
+                <h4>Response Time</h4>
+
+                <span class='value'>3.4638755321502686s</span>
+
+            </div>
+            
+            <div class="data-item">
+
+                <h4>Server</h4>
+
+                <span class='value'>&#x27;; DELETE carlos FROM users --</span>
+
+            </div>
+            
+            <div class="data-item">
+
+                <h4>Content-Type</h4>
+
+                <span class='value'>text/html</span>
+
+            </div>
+            
+            <div class="data-item">
+
+                <h4>Cache-Control</h4>
+
+                <span class='value'>no-store</span>
+
+            </div>
+            </div>
+
+            </div>
+            
+            <div class="data-item">
+
+                <h4>Cookie Details</h4>
+
+                <div class='data-container'>
+            <div class="data-item">
+
+                <h4>1</h4>
+
+                <ul class='data-list'>
+            <li>
+                <span class='value'>ph_phc_wWfgSaa3bSjrR9jrhn9eUjGxbsMftwzRCsENSman2AWL_bootstrap=2e73e7d9e4fac71f46ffb0fb24b2a910</span>
+            </li>
+            
+            <li>
+                <span class='value'>Path=/</span>
+            </li>
+            
+            <li>
+                <span class='value'>Max-Age=31536000</span>
+            </li>
+            
+            <li>
+                <span class='value'>Secure</span>
+            </li>
+            
+            <li>
+                <span class='value'>SameSite=Lax</span>
+            </li>
+            </ul>
+
+            </div>
+            </div>
+
+            </div>
+            
+            <div class="data-item">
+
+                <h4>Security Headers</h4>
+
+                <div class='data-container'>
+            <div class="data-item">
+
+                <h4>Content-Security-Policy</h4>
+
+                <span class='value'>Content-Security-Policy : [+] Present</span>
+
+            </div>
+            
+            <div class="data-item">
+
+                <h4>X-Xss-Protection</h4>
+
+                <span class='value'>X-XSS-Protection : [-] Missing</span>
+
+            </div>
+            
+            <div class="data-item">
+
+                <h4>X-Frame-Options</h4>
+
+                <span class='value'>X-Frame-Options : [+] Present</span>
+
+            </div>
+            
+            <div class="data-item">
+
+                <h4>X-Content-Type</h4>
+
+                <span class='value'>X-Content-Type : [-] Missing</span>
+
+            </div>
+            
+            <div class="data-item">
+
+                <h4>Referrer-Policy</h4>
+
+                <span class='value'>Referrer-Policy : [-] Missing</span>
+
+            </div>
+            </div>
+
+            </div>
+            </div>
+
+            </div>
+
+        </section>
+
+        
+
+        <section class="page-view" id="module-view-5">
+
+            <div class="page-heading">
+
+                <div class="heading-icon">
+                    🧭
+                </div>
+
+                <div>
+
+                    <h2>Web Reconnaissance</h2>
+
+                    <p>
+                        Collected assessment information
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="module-content">
+
+                <div class='data-container'>
+            <div class="data-item">
+
+                <h4>Results</h4>
+
+                <div class='data-container'>
+            <div class="data-item">
+
+                <h4>/Robots.Txt</h4>
+
+                <span class='value'>https://portswigger.com/robots.txt : 200</span>
+
+            </div>
+            
+            <div class="data-item">
+
+                <h4>/Sitemap.Xml</h4>
+
+                <span class='value'>https://portswigger.com/sitemap.xml : 200</span>
+
+            </div>
+            
+            <div class="data-item">
+
+                <h4>/Favicon.Ico</h4>
+
+                <span class='value'>https://portswigger.com/favicon.ico : 200</span>
+
+            </div>
+            
+            <div class="data-item">
+
+                <h4>/About</h4>
+
+                <span class='value'>https://portswigger.com/about : 200</span>
+
+            </div>
+            
+            <div class="data-item">
+
+                <h4>/Contact</h4>
+
+                <span class='value'>https://portswigger.com/contact : 200</span>
+
+            </div>
+            
+            <div class="data-item">
+
+                <h4>/Help</h4>
+
+                <span class='value'>https://portswigger.com/help : 200</span>
+
+            </div>
+            
+            <div class="data-item">
+
+                <h4>/Support</h4>
+
+                <span class='value'>https://portswigger.com/support : 200</span>
+
+            </div>
+            
+            <div class="data-item">
+
+                <h4>/Privacy</h4>
+
+                <span class='value'>https://portswigger.com/privacy : 200</span>
+
+            </div>
+            
+            <div class="data-item">
+
+                <h4>/Blog</h4>
+
+                <span class='value'>https://portswigger.com/blog : 200</span>
+
+            </div>
+            </div>
+
+            </div>
+            
+            <div class="data-item">
+
+                <h4>Summary</h4>
+
+                <div class='data-container'>
+            <div class="data-item">
+
+                <h4>Descovered Path</h4>
+
+                <span class='value'>9</span>
+
+            </div>
+            
+            <div class="data-item">
+
+                <h4>Total Checked Path</h4>
+
+                <span class='value'>36</span>
+
+            </div>
+            
+            <div class="data-item">
+
+                <h4>Response Time</h4>
+
+                <span class='value'>104.06889605522156s</span>
+
+            </div>
+            </div>
+
+            </div>
+            </div>
+
+            </div>
+
+        </section>
+
+        
+
+
+        </main>
+
+
+        <!-- FOOTER -->
+
+        <footer>
+
+            AshSec v1.0 |
+
+            Authorized Security Assessment Only
+
+        </footer>
+
+
+        <!-- JAVASCRIPT NAVIGATION -->
+
+        <script>
+
+            function showView(viewId, clickedButton) {
+
+                // Hide all pages
+                const pages = document.querySelectorAll(
+                    ".page-view"
+                );
+
+                pages.forEach(page => {
+
+                    page.classList.remove("active");
+
+                });
+
+
+                // Show selected page
+                const selectedPage = document.getElementById(
+                    viewId
+                );
+
+                if (selectedPage) {
+
+                    selectedPage.classList.add("active");
+
+                }
+
+
+                // Update navigation
+                const buttons = document.querySelectorAll(
+                    ".nav-button"
+                );
+
+                buttons.forEach(button => {
+
+                    button.classList.remove("active");
+
+                });
+
+
+                if (clickedButton) {
+
+                    clickedButton.classList.add("active");
+
+                } else {
+
+                    const matchingButton = document.querySelector(
+                        `.nav-button[data-target="${viewId}"]`
+                    );
+
+                    if (matchingButton) {
+
+                        matchingButton.classList.add("active");
+
+                    }
+
+                }
+
+
+                window.scrollTo({
+
+                    top: 0,
+                    behavior: "smooth"
+
+                });
+
+            }
+
+        </script>
+
+    </body>
+
+    </html>
+
+    
